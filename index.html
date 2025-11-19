@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Base de Datos: Control de Depósito</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            color: #444;
+            background-color: #e9ecef;
+        }
+        header {
+            background-color: #343a40;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 8px;
+            margin-top: 35px;
+        }
+        h3 {
+            color: #28a745;
+            margin-top: 20px;
+        }
+        .table-definition {
+            margin-bottom: 25px;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .table-definition ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .table-definition ul li {
+            padding: 7px 0;
+            border-bottom: 1px dotted #ced4da;
+        }
+        .table-definition ul li:last-child {
+            border-bottom: none;
+        }
+        .pk { font-weight: bold; color: #dc3545; }
+        .fk { font-weight: bold; color: #ffc107; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛒 Documentación de Base de Datos: Control de Depósito</h1>
+        <p>Modelo de sistema transaccional para Clientes, Vendedores, Productos y Ventas</p>
+    </header>
+
+    <div class="container">
+        <h2>✅ Requerimientos y Tareas Principales</h2>
+        <ul>
+            <li>**Objetivo Principal:** Crear una base de datos para llevar el control de un depósito.</li>
+            <li>Crear la base de datos y las tablas.</li>
+            <li>Configurar las **Llaves Primarias** y **Secundarias (Foráneas)** de las tablas.</li>
+            <li>**Población Inicial de Datos:**
+                <ul>
+                    <li>Agregar **5 clientes**.</li>
+                    <li>Agregar **3 vendedores**.</li>
+                    <li>Agregar **5 productos**.</li>
+                </ul>
+            </li>
+            <li>**Operaciones Transaccionales:**
+                <ul>
+                    <li>Realizar **10 ventas**.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <hr>
+
+        <h2>🧱 Definición de Tablas</h2>
+        <p>La base de datos se compone de cuatro tablas principales para gestionar el depósito.</p>
+        
+        <div class="table-definition">
+            <h3>Tabla: Clientes</h3>
+            <ul>
+                <li><span class="pk">nit</span> - *Llave Primaria*</li>
+                <li>nombre</li>
+                <li>dirección</li>
+                <li>correo</li>
+            </ul>
+        </div>
+
+        <div class="table-definition">
+            <h3>Tabla: Vendedores</h3>
+            <ul>
+                <li><span class="pk">IdVendedor</span> - *Llave Primaria*</li>
+                <li>nombre</li>
+                <li>genero</li>
+                <li>sueldo</li>
+                <li>fecha de ingreso</li>
+            </ul>
+        </div>
+
+        <div class="table-definition">
+            <h3>Tabla: Productos</h3>
+            <ul>
+                <li><span class="pk">IdProducto</span> - *Llave Primaria*</li>
+                <li>nombre</li>
+                <li>descripción</li>
+                <li>precio</li>
+                <li>cantidad (Stock)</li>
+            </ul>
+        </div>
+
+        <div class="table-definition">
+            <h3>Tabla: Venta (Transacción)</h3>
+            <p>Esta tabla conecta a Clientes, Vendedores y Productos.</p>
+            <ul>
+                <li><span class="pk">IdVenta</span> - *Llave Primaria*</li>
+                <li>fecha </li>
+                <li><span class="fk">id producto</span> - *Llave Foránea (FK a Productos)*</li>
+                <li><span class="fk">idvendedor</span> - *Llave Foránea (FK a Vendedores)*</li>
+                <li><span class="fk">nit</span> - *Llave Foránea (FK a Clientes)*</li>
+                <li>cantidad (Vendida) </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
